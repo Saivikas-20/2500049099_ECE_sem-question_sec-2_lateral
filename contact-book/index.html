@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Business Contact Book</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Business Contact Book</h1>
+    <button id="addBtn" class="btn primary">+ Add Contact</button>
+  </header>
+
+  <main>
+    <section class="toolbar">
+      <input id="search" type="search" placeholder="Search by name, address, email or phone..." aria-label="Search contacts">
+      <select id="field" aria-label="Filter by field">
+        <option value="all">All fields</option>
+        <option value="name">Name</option>
+        <option value="address">Address</option>
+        <option value="email">Email</option>
+        <option value="phone">Phone</option>
+      </select>
+      <select id="sort" aria-label="Sort">
+        <option value="name">Sort: Name A–Z</option>
+        <option value="name-desc">Sort: Name Z–A</option>
+        <option value="newest">Sort: Newest first</option>
+      </select>
+    </section>
+
+    <p id="count" class="count"></p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Address</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th class="actions-col">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="empty" class="empty" hidden>No contacts found.</p>
+    </div>
+  </main>
+
+  <dialog id="dialog">
+    <form id="form" method="dialog">
+      <h2 id="dialogTitle">Add Contact</h2>
+      <label>Name *
+        <input id="f-name" required maxlength="100">
+      </label>
+      <label>Address
+        <textarea id="f-address" rows="2" maxlength="250"></textarea>
+      </label>
+      <label>Email *
+        <input id="f-email" type="email" required maxlength="120">
+      </label>
+      <label>Phone *
+        <input id="f-phone" type="tel" required maxlength="25" pattern="[0-9+()\-\s.]{6,25}" title="Digits, spaces, + ( ) - . only">
+      </label>
+      <div class="dialog-actions">
+        <button type="button" id="cancel" class="btn">Cancel</button>
+        <button type="submit" class="btn primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
